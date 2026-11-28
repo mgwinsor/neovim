@@ -27,7 +27,7 @@ vim.o.scrolloff = 8
 vim.o.confirm = true
 vim.o.spell = true
 vim.o.spelllang = 'en_us'
-vim.o.winblend = 10
+-- vim.o.winblend = 10
 
 vim.o.expandtab = true
 vim.o.shiftwidth = 2
