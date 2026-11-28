@@ -19,6 +19,8 @@ require('which-key').setup {
     { '<leader>o', group = '[O]bsidian', icon = '', mode = { 'n', 'v' } },
     { '<leader>s', group = '[S]earch', icon = '', mode = { 'n', 'v' } },
     { '<leader>t', group = '[T]oggle', icon = '' },
+    { '<leader>m', group = '[M]arkdown', icon = '' },
+    { '<leader>mp', desc = 'Toggle browser [p]review', icon = '' },
     { '<leader>d', group = '[D]iagnostics', icon = '' },
     { '<leader>dx', '<cmd>Trouble diagnostics_preview toggle<cr>', desc = 'Diagnostics', icon = '' },
     { '<leader>dc', '<cmd>Trouble cascade toggle<cr>', desc = 'Cascade', icon = '' },

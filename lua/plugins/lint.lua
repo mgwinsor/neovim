@@ -32,12 +32,31 @@ if md_config then
   lint.linters['markdownlint-cli2'].args = { '--config', md_config, '-' }
 end
 
+local lint_enabled = true
+
+local function try_lint()
+  if lint_enabled and vim.bo.modifiable then
+    lint.try_lint()
+  end
+end
+
+vim.api.nvim_create_user_command('LintToggle', function()
+  lint_enabled = not lint_enabled
+  for _, linters in pairs(lint.linters_by_ft) do
+    for _, name in ipairs(linters) do
+      vim.diagnostic.enable(lint_enabled, { ns_id = lint.get_namespace(name) })
+    end
+  end
+  if lint_enabled then
+    try_lint()
+  end
+  vim.notify('Linting ' .. (lint_enabled and 'enabled' or 'disabled'))
+end, { desc = 'Toggle linting globally' })
+
+vim.keymap.set('n', '<leader>tl', '<cmd>LintToggle<cr>', { desc = '[T]oggle [l]inting' })
+
 local lint_augroup = vim.api.nvim_create_augroup('lint', { clear = true })
 vim.api.nvim_create_autocmd({ 'BufEnter', 'BufWritePost', 'InsertLeave' }, {
   group = lint_augroup,
-  callback = function()
-    if vim.bo.modifiable then
-      lint.try_lint()
-    end
-  end,
+  callback = try_lint,
 })
