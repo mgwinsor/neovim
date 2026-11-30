@@ -83,7 +83,7 @@ statusline.section_location = function()
 end
 
 require('mini.misc').setup()
-MiniMisc.setup_auto_root { '.git', '.venv/', 'Makefile' }
+MiniMisc.setup_auto_root { '.git', '.venv/', 'Makefile', 'pyproject.toml' }
 
 vim.pack.add { gh 'lewis6991/gitsigns.nvim' }
 require('gitsigns').setup {
